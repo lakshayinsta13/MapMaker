@@ -1,20 +1,81 @@
-<div class="app">
-  <div class="left">
-    <h3>Tools</h3>
+<div class="app-shell">
 
-    <button (click)="setMode('select')">Select</button>
-    <button (click)="setMode('wall')">Draw Wall</button>
-    <button (click)="setMode('pan')">Pan</button>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo"></div>
+      <div class="title">Map Maker</div>
+      <div class="subtitle">2D Blueprint + 3D Viewer</div>
+    </div>
 
-    <hr />
-    <button (click)="generate3D()">Generate 3D</button>
-  </div>
+    <div class="toolbar">
+      <button class="btn" [class.active]="mode==='wall'" (click)="setMode('wall')">🧱 Wall</button>
+      <button class="btn" [class.active]="mode==='select'" (click)="setMode('select')">🖱 Select</button>
+      <button class="btn" [class.active]="mode==='pan'" (click)="setMode('pan')">✋ Pan</button>
+      <button class="btn" [class.active]="mode==='door'" (click)="setMode('door')">🚪 Door</button>
+      <button class="btn" [class.active]="mode==='window'" (click)="setMode('window')">🪟 Window</button>
 
-  <div class="middle">
-    <app-blueprint [mode]="mode"></app-blueprint>
-  </div>
+      <span class="sep"></span>
 
-  <div class="right">
-    <app-viewer></app-viewer>
-  </div>
+      <button class="btn" [class.active]="mode==='room'" (click)="setMode('room')">🟦 Room/Floor</button>
+
+      <span class="sep"></span>
+
+      <button class="btn" [class.active]="mode==='item'" (click)="setMode('item')">🪑 Furniture</button>
+
+      <select class="select" [(ngModel)]="itemKind" [disabled]="mode!=='item'">
+        <option value="table">Table</option>
+        <option value="bed">Bed</option>
+        <option value="sofa">Sofa</option>
+        <option value="fan">Fan</option>
+        <option value="cooler">Cooler</option>
+        <option value="fridge">Fridge</option>
+      </select>
+
+      <span class="sep"></span>
+
+      <button class="btn" (click)="toggleSnap()" [class.active]="snapGrid">🔳 Snap</button>
+      <button class="btn" (click)="toggleAngleSnap()" [class.active]="angleSnap">📐 Angle</button>
+
+      <span class="sep"></span>
+
+      <button class="btn" (click)="undo()" [disabled]="!plan.canUndo()">↩ Undo</button>
+      <button class="btn" (click)="redo()" [disabled]="!plan.canRedo()">↪ Redo</button>
+      <button class="btn danger" (click)="deleteSelected()">🗑 Delete</button>
+      <button class="btn danger" (click)="clearAll()">🧹 Clear</button>
+
+      <span class="sep"></span>
+
+      <button class="btn" (click)="saveProject()">💾 Save</button>
+
+      <label class="btn file-btn">
+        📂 Load
+        <input type="file" accept=".json,application/json"
+          (change)="loadProject($any($event.target).files?.[0] || null)">
+      </label>
+
+      <span class="sep"></span>
+
+      <button class="btn primary" (click)="toggleView()">
+        {{ view === '2d' ? '🧊 3D View' : '🧱 2D View' }}
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="pane" *ngIf="view==='2d'">
+      <app-blueprint [mode]="mode" [snapGrid]="snapGrid" [angleSnap]="angleSnap" [itemKind]="itemKind">
+      </app-blueprint>
+    </section>
+
+    <section class="pane" *ngIf="view==='3d'">
+      <app-viewer></app-viewer>
+    </section>
+  </main>
+
+  <footer class="hints">
+    <span><b>Tips:</b> Room tool: click points → double-click finish • Item tool: click to place • Select: drag items •
+      R rotate item • Delete removes selected</span>
+    <span class="dot">•</span>
+    <span><b>Mode:</b> {{ mode.toUpperCase() }}</span>
+  </footer>
 </div>

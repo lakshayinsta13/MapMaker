@@ -1,1 +1,23 @@
-<div class="vw">3D Viewer will be here</div>
+<div class="viewer-shell">
+  <header class="viewer-topbar">
+    <div class="left">
+      <div class="dot"></div>
+      <div class="title">
+        <div class="name">3D Viewer</div>
+        <div class="hint">Drag: rotate • Wheel: zoom • Right-drag: pan</div>
+      </div>
+    </div>
+
+    <div class="right">
+      <button class="btn" (click)="resetView()">Reset View</button>
+      <button class="btn" (click)="toggleGrid()">
+        {{ gridVisible ? 'Hide Grid' : 'Show Grid' }}
+      </button>
+      <button class="btn" (click)="toggleAxes()">
+        {{ axesVisible ? 'Hide Axes' : 'Show Axes' }}
+      </button>
+    </div>
+  </header>
+
+  <section #canvasContainer class="viewer-canvas"></section>
+</div>
