@@ -1,0 +1,7 @@
+.bp{
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  background: #fafafa;
+}

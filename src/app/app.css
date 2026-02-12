@@ -1,0 +1,30 @@
+.app{
+  display: grid;
+  grid-template-columns: 240px 1fr 420px;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.left{
+  padding: 12px;
+  border-right: 1px solid #ddd;
+  overflow: auto;
+}
+
+.middle{
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid #ddd;
+}
+
+.right{
+  position: relative;
+  overflow: hidden;
+}
+
+button{
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  cursor: pointer;
+}

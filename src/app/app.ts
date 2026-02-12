@@ -1,12 +1,24 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { Blueprint } from './modules/blueprint-2d/blueprint/blueprint';
+import { ViewerComponent } from './modules/viewer-3d/viewer/viewer';
+
+type Mode = 'select' | 'wall' | 'pan';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [Blueprint, ViewerComponent],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
-export class App {
-  protected readonly title = signal('home-designer');
+export class AppComponent {
+  mode: Mode = 'wall';
+
+  setMode(m: Mode) {
+    this.mode = m;
+  }
+
+  generate3D() {
+    console.log('Generate 3D clicked');
+  }
 }
