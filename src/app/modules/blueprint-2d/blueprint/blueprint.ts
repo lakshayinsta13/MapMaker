@@ -11,7 +11,7 @@ import {
   ItemKind
 } from '../../../core/services/plan';
 
-type Mode = 'select' | 'wall' | 'pan' | 'door' | 'window' | 'room' | 'item';
+type Mode = 'select' | 'wall' | 'pan' | 'door' | 'window' | 'room' | 'item' | 'pillar' | 'stairs' | 'roof';
 
 @Component({
   selector: 'app-blueprint',
@@ -37,6 +37,10 @@ export class Blueprint implements OnInit, OnDestroy {
   openingLayer!: Konva.Layer;
   itemLayer!: Konva.Layer;
   uiLayer!: Konva.Layer;
+  columnLayer!: Konva.Layer;
+  stairLayer!: Konva.Layer;
+  roofLayer!: Konva.Layer;
+
 
   private sub?: Subscription;
   private settingsSub?: Subscription;
@@ -74,30 +78,43 @@ export class Blueprint implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.initCanvas();
+    this.roofLayer = new Konva.Layer();
+    this.columnLayer = new Konva.Layer();
+    this.stairLayer = new Konva.Layer();
+
+    this.stage.add(this.roofLayer);
+    this.stage.add(this.columnLayer);
+    this.stage.add(this.stairLayer);
+
 
     this.sub = combineLatest([
       this.plan.walls$,
       this.plan.openings$,
       this.plan.rooms$,
       this.plan.items$
+
     ]).subscribe(([walls, openings, rooms, items]) => {
       this.rebuildRooms(rooms);
       this.rebuildWalls(walls);
       this.rebuildOpenings(walls, openings);
       this.rebuildItems(items);
     });
+    
 
     this.settingsSub = this.plan.state$.subscribe(s => {
       this.gridSize = s.settings.gridSize || 40;
       this.drawGrid();
       this.stage.batchDraw();
     });
+    
+    
 
     this.bindKeyboard();
     this.bindPointerEvents();
     this.bindTouchGestures();
     this.bindPanDrag();
     this.bindResize(this.containerRef.nativeElement);
+
   }
 
   ngOnDestroy(): void {

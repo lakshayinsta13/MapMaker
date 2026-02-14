@@ -56,6 +56,37 @@ export interface PlanState {
   rooms: Room2D[];
   items: Item2D[];
 }
+export type RoofKind = 'flat' | 'gable' | 'hip' | 'shed' | 'aFrame';
+
+export interface Column2D {
+  id: string;
+  x: number;
+  y: number;
+  r: number;        // radius
+  h: number;        // height for 3D
+  color?: string;
+}
+
+export interface Stair2D {
+  id: string;
+  x: number;        // start position (center)
+  y: number;
+  w: number;        // width of stair
+  l: number;        // length
+  steps: number;
+  rotation: number;
+  color?: string;
+}
+
+export interface Roof2D {
+  id: string;
+  kind: RoofKind;
+  points: number[];     // polygon footprint
+  height: number;       // roof height or slope param
+  overhang?: number;
+  color?: string;
+}
+
 
 function uid(prefix = 'id') {
   return `${prefix}_${Date.now()}_${Math.random().toString(16).slice(2)}`;
